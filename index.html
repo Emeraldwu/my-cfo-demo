@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#176b65"><meta name="description" content="My CFO personal basket budget demo">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>My CFO</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div><div class="eyebrow">YOUR MONEY, IN BALANCE</div><h1>My CFO</h1></div><button class="icon-btn" id="settingsOpen" aria-label="Settings">⚙</button></header>
+<main id="main">
+<section class="screen active" id="homeScreen">
+<div class="month-row"><div><span class="muted">Monthly overview</span><h2 id="monthLabel">December 2026</h2></div><button class="text-btn" id="editBudgetBtn">Edit budget</button></div>
+<div class="summary-card"><div class="summary-head"><span>Total budget</span><span class="pill" id="healthPill">On track</span></div><div class="big-number" id="totalBudget">MMK 1,000,000</div><div class="summary-grid"><div><span>Spent</span><strong id="totalSpent">MMK 0</strong></div><div><span>Remaining</span><strong id="totalRemaining">MMK 1,000,000</strong></div></div><div class="progress-track"><div id="overallProgress"></div></div></div>
+<div class="section-head"><div><h3>My baskets</h3><p>Choose the baskets shown on Home</p></div><button class="text-btn" id="manageBaskets">Manage</button></div>
+<div id="basketList" class="basket-list"></div>
+<div class="section-head"><div><h3>Most-used subcategories</h3><p>Based on your recorded expenses</p></div></div><div id="subcategoryList" class="subcat-list"><div class="empty">Your spending insights will appear here.</div></div>
+<div class="section-head"><h3>Recent activity</h3><button class="text-btn" data-go="history">See all</button></div><div id="recentList" class="activity-list"><div class="empty">No transactions yet. Add your first expense.</div></div>
+</section>
+<section class="screen" id="addScreen"><div class="page-title"><span class="eyebrow">TRACK YOUR SPENDING</span><h2>Add Expense</h2><p>Record a purchase or save a receipt photo to complete later.</p></div>
+<div class="scan-card"><div class="scan-icon">▧</div><div class="scan-copy"><strong>Scan or attach receipt</strong><span>Take a photo or choose from your library</span></div><label class="primary small">Add photo<input id="receiptInput" type="file" accept="image/*" capture="environment" hidden></label></div>
+<div id="receiptPreviewWrap" class="receipt-preview hidden"><img id="receiptPreview" alt="Receipt preview"><div><strong>Receipt attached</strong><p id="receiptStatus">Photo saved with this draft.</p><button class="text-btn" id="removeReceipt">Remove photo</button></div></div>
+<div class="form-card"><label>Shop / merchant</label><input id="merchantInput" list="merchantOptions" placeholder="e.g. City Mart"><datalist id="merchantOptions"></datalist><div class="quick-shops" id="quickShops"></div>
+<label>Purchase description</label><input id="descriptionInput" placeholder="e.g. Weekly groceries">
+<div class="two-col"><div><label>Amount (MMK)</label><input id="amountInput" type="number" min="0" inputmode="numeric" placeholder="0"></div><div><label>Date</label><input id="expenseDate" type="date"></div></div>
+<label>Basket</label><select id="categoryInput"></select><label>Subcategory</label><input id="subcategoryInput" list="subcatOptions" placeholder="e.g. Groceries"><datalist id="subcatOptions"><option>Groceries</option><option>Coffee & Drinks</option><option>Lunch</option><option>Dinner</option><option>Fuel</option><option>Online Shopping</option><option>Utilities</option></datalist>
+<button class="primary full" id="saveExpense">Save expense</button><button class="secondary full" id="savePhotoOnly">Save photo only</button></div>
+<div class="note">Receipt text extraction is a demo placeholder. Review and enter details manually before saving; automatic OCR is not connected in this build.</div>
+</section>
+<section class="screen" id="historyScreen"><div class="page-title"><span class="eyebrow">YOUR RECORDS</span><h2>History</h2><p>Search by merchant or description.</p></div><input id="historySearch" class="search" placeholder="Search transactions"><div id="historyList" class="activity-list"></div></section>
+<section class="screen" id="debtScreen"><div class="page-title"><span class="eyebrow">PERSONAL IOUs</span><h2>Debt & Lending</h2><p>Keep track of money you owe and money owed to you.</p></div><div class="segmented"><button class="selected" data-debt-tab="owe">I owe</button><button data-debt-tab="owed">Owed to me</button></div><div class="form-card"><label>Person</label><input id="debtPerson" placeholder="Person's name"><label>Amount (MMK)</label><input id="debtAmount" type="number" inputmode="numeric" placeholder="0"><label>Reason</label><input id="debtReason" placeholder="Optional reason"><div class="two-col"><div><label>Transaction date (optional)</label><input id="debtDate" type="date"></div><div><label>Due / return date (optional)</label><input id="debtDue" type="date"></div></div><button class="primary full" id="addDebt">Add record</button></div><div id="debtList" class="activity-list"></div></section>
+<section class="screen" id="settingsScreen"><div class="page-title"><span class="eyebrow">MAKE IT YOURS</span><h2>Settings</h2><p>Personalise your CFO workspace.</p></div><div class="form-card"><label>Colour theme</label><div class="theme-options"><button data-theme="ocean" class="theme-choice selected"><i style="background:#176b65"></i>Ocean</button><button data-theme="green" class="theme-choice"><i style="background:#54845b"></i>Green</button><button data-theme="lavender" class="theme-choice"><i style="background:#7867a8"></i>Lavender</button><button data-theme="beige" class="theme-choice"><i style="background:#a47750"></i>Warm beige</button></div><label>Custom accent colour</label><input type="color" id="customAccent" value="#176b65"><label class="switch-row">Dark mode <input type="checkbox" id="darkMode"></label></div><div class="form-card"><h3>Data & privacy</h3><p class="muted">This demo stores data in this browser on this device. It is not encrypted or backed up. Do not enter sensitive financial information.</p><button class="secondary full" id="exportData">Export my data</button><button class="danger full" id="resetData">Reset demo data</button></div></section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-screen="homeScreen"><span>⌂</span>Home</button><button class="nav-item" data-screen="addScreen"><span>＋</span>Add</button><button class="nav-item" data-screen="historyScreen"><span>▤</span>History</button><button class="nav-item" data-screen="debtScreen"><span>↔</span>Debt</button><button class="nav-item" data-screen="settingsScreen"><span>⚙</span>Settings</button></nav>
+</div>
+<div class="modal hidden" id="basketModal"><div class="modal-card"><div class="modal-head"><h3>Manage home baskets</h3><button class="icon-btn" data-close="basketModal">✕</button></div><p class="muted">Select 5–10 baskets to show on your dashboard.</p><div id="basketChoices"></div><button class="primary full" id="saveBasketChoices">Save selection</button></div></div>
+<div class="modal hidden" id="budgetModal"><div class="modal-card"><div class="modal-head"><h3>Monthly budget</h3><button class="icon-btn" data-close="budgetModal">✕</button></div><label>Total monthly budget (MMK)</label><input id="budgetTotalInput" type="number"><div id="budgetAllocations"></div><button class="primary full" id="saveBudget">Save budget</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
